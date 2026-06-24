@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-pitaya: var(--pitaya);
+  --color-garnet: var(--garnet);
+  --color-gold: var(--gold);
+  
+  --font-display: var(--font-display), serif;
+  --font-heading: var(--font-heading), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+}
+
+:root {
+  --background: #0A0A0A; /* Deep Obsidian Black */
+  --foreground: #ffffff; /* Crystalline White */
+  --surface: #131313;    /* Secondary Dark Grey */
+  --pitaya: #ff3d81;     /* High-energy Dragon Fruit Pink */
+  --garnet: #b11226;     /* Rich Pomegranate Red */
+  --gold: #d4af37;       /* Luxury Sand Gold */
+  
+  --font-display: "Cinzel", Georgia, serif;
+  --font-heading: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base Styles */
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Lenis Smooth Scroll Configuration */
+html.lenis {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Glassmorphism System */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3), 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(40px) saturate(130%);
+  -webkit-backdrop-filter: blur(40px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 4px 20px 0 rgba(0, 0, 0, 0.15);
+  border-radius: 9999px;
+}
+
+.glass-nav-light {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(40px) saturate(130%);
+  -webkit-backdrop-filter: blur(40px) saturate(130%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 4px 20px 0 rgba(0, 0, 0, 0.04);
+  border-radius: 9999px;
+}
+
+.glass-pitaya {
+  background: rgba(255, 61, 129, 0.04);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  color: #ffb1c2;
+  border: 1px solid rgba(255, 61, 129, 0.25);
+  box-shadow: inset 0 1px 0 0 rgba(255, 61, 129, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-garnet {
+  background: rgba(177, 18, 38, 0.04);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  color: #ffb3b0;
+  border: 1px solid rgba(177, 18, 38, 0.25);
+  box-shadow: inset 0 1px 0 0 rgba(177, 18, 38, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-gold {
+  background: rgba(184, 139, 42, 0.04);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  color: #ffe088;
+  border: 1px solid rgba(184, 139, 42, 0.25);
+  box-shadow: inset 0 1px 0 0 rgba(184, 139, 42, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-mint {
+  background: rgba(11, 81, 61, 0.04);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  color: #a7f3d0;
+  border: 1px solid rgba(11, 81, 61, 0.25);
+  box-shadow: inset 0 1px 0 0 rgba(11, 81, 61, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-ice {
+  background: rgba(15, 37, 55, 0.04);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  color: #bae6fd;
+  border: 1px solid rgba(15, 37, 55, 0.25);
+  box-shadow: inset 0 1px 0 0 rgba(15, 37, 55, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-rose {
+  background: rgba(141, 37, 59, 0.04);
+  backdrop-filter: blur(48px) saturate(140%);
+  -webkit-backdrop-filter: blur(48px) saturate(140%);
+  color: #fecdd3;
+  border: 1px solid rgba(141, 37, 59, 0.25);
+  box-shadow: inset 0 1px 0 0 rgba(141, 37, 59, 0.2), 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Premium Button System */
+.btn-primary {
+  background: var(--pitaya);
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(255, 61, 129, 0.15);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-primary:hover {
+  background: #e02b6f;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 61, 129, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 61, 129, 0.15);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 9999px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-secondary:hover {
+  background: rgba(184, 139, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-gold-solid {
+  background: var(--gold);
+  color: #131313;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(184, 139, 42, 0.15);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-gold-solid:hover {
+  background: #c29e2f;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(184, 139, 42, 0.22);
+}
+
+.btn-gold-solid:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(184, 139, 42, 0.15);
+}
+
+/* Premium Input System */
+.input-clean {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.input-clean:focus-within, .input-clean:focus {
+  outline: none;
+  border-color: var(--pitaya);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(255, 61, 129, 0.1);
+}
+
+.glass-gloss {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 60%, rgba(43, 43, 40, 0.03) 100%);
+}
+
+/* Scrollbar Hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Text Gradients */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #2B2B28 0%, #B88B2A 60%, #8C6517 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-pitaya {
+  background: linear-gradient(135deg, #2B2B28 0%, #E54F7C 60%, #A6294D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-garnet {
+  background: linear-gradient(135deg, #2B2B28 0%, #9B1B30 60%, #630C1A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* GPU Hardware Acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
